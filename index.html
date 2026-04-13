@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Gaskeun | Transportasi & Food Delivery Aceh - Modern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #0a2f0a, #1a4a1a, #2e7d32, #43a047, #66bb6a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #1a2e1f;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animated Cars Background */
+        .animated-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .moving-car {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: driveHorizontal linear infinite;
+            opacity: 0.1;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+        }
+
+        @keyframes driveHorizontal {
+            0% {
+                transform: translateX(-150px);
+            }
+            100% {
+                transform: translateX(calc(100vw + 150px));
+            }
+        }
+
+        main, nav, footer, .hero, .card-modern, .tab-menu, .chat-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Modern Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2e7d32, #66bb6a, #4caf50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #4caf50;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1a3e1f;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #2e7d32, #66bb6a);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+        .badge-lokasi {
+            background: rgba(46, 125, 50, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #2e7d32;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .chat-icon {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-icon:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(46,125,50,0.3);
+        }
+
+        /* Modern Hero */
+        .hero {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            border-radius: 60px;
+            margin: 1.5rem 2rem;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s;
+        }
+
+        .hero:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1b5e20, #4caf50, #66bb6a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            margin-top: 0.8rem;
+            font-size: 1.1rem;
+            color: #2d4a2d;
+        }
+
+        /* Tab Menu Modern */
+        .tab-menu {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            color: #1a3e1f;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(46, 125, 50, 0.4);
+            transform: scale(1.05);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glassmorphism Card Modern */
+        .card-modern {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 1.8rem;
+            margin: 1rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s;
+        }
+
+        .card-modern:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #1b5e20;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            border-radius: 60px;
+            font-family: inherit;
+            background: white;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+            transform: scale(1.01);
+        }
+
+        /* Modern Vehicle & Payment Cards */
+        .vehicle-options, .payment-options, .bank-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .vehicle-card, .payment-card, .bank-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 32px;
+            padding: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            min-width: 100px;
+        }
+
+        .bank-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bank-card img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .vehicle-card:hover, .payment-card:hover, .bank-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .vehicle-card.active, .payment-card.active, .bank-card.active {
+            border-color: #2e7d32;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(46, 125, 50, 0.3);
+        }
+
+        .vehicle-card i, .payment-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Estimasi Harga Premium */
+        .estimasi {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            border-radius: 40px;
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin: 1rem 0;
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(46, 125, 50, 0.4);
+        }
+
+        /* Modern Button */
+        .btn-order {
+            width: 100%;
+            background: linear-gradient(135deg, #2e7d32, #4caf50, #66bb6a);
+            padding: 16px;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-size: 200% auto;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px rgba(46, 125, 50, 0.5);
+            background-position: right center;
+        }
+
+        /* Menu Makanan Modern */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 32px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-emoji {
+            font-size: 3.5rem;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover .menu-emoji {
+            transform: scale(1.1);
+        }
+
+        .menu-price {
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-add:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        /* Cart Modern */
+        .cart {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 32px;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .total-cart {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            text-align: right;
+            color: #2e7d32;
+        }
+
+        /* Driver List */
+        .driver-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .driver-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .driver-card.selected {
+            border-color: #2e7d32;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+        }
+
+        /* Riwayat Modern */
+        .riwayat-item {
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .riwayat-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .riwayat-info {
+            flex: 1;
+        }
+
+        .btn-hapus-item {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 6px 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-hapus-item:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        /* Chat Container Modern */
+        .chat-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 380px;
+            max-width: calc(100vw - 50px);
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .chat-container.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chat-header h3 {
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-header .online-status {
+            width: 10px;
+            height: 10px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .close-chat {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-chat:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.1);
+        }
+
+        .chat-messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.admin {
+            background: white;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .message small {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .chat-input-area button {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-input-area button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal Modern */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 48px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: fadeInUp 0.4s ease;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .qris-code {
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .qris-code svg {
+            width: 220px;
+            height: 220px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .bank-logo {
+            width: 60px;
+            height: 60px;
+            background: #f0f0f0;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .bank-info {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 24px;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .copy-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.02);
+            background: #1b5e20;
+        }
+
+        .close-modal {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 60px;
+            z-index: 2001;
+            animation: slideInLeft 0.4s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Footer Modern */
+        footer {
+            background: rgba(12, 43, 15, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 1rem; text-align: center; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero { margin: 1rem; padding: 1.5rem; }
+            .tab-btn { padding: 8px 20px; font-size: 0.85rem; }
+            .vehicle-options, .payment-options, .bank-list { flex-direction: column; }
+            .riwayat-item { flex-direction: column; text-align: center; gap: 10px; }
+            .driver-list { flex-direction: column; }
+            .chat-container { width: calc(100vw - 40px); right: 20px; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Particles -->
+<div class="particles" id="particles"></div>
+<div class="animated-bg" id="animatedBg"></div>
+
+<nav class="navbar">
+    <div class="logo">
+        <h1>⚡ Gaskeun</h1>
+        <p>✨ Melayani Aceh</p>
+    </div>
+    <div class="nav-links">
+        <a onclick="showTab('transport')">🚗 Transportasi</a>
+        <a onclick="showTab('food')">🍔 Food Delivery</a>
+        <a onclick="showTab('riwayat')">📜 Riwayat</a>
+        <div class="badge-lokasi"><i class="fas fa-map-marker-alt"></i> Banda Aceh & Sekitarnya</div>
+        <div class="chat-icon" onclick="toggleChat()"><i class="fas fa-headset"></i> CS 24 Jam</div>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Mau Kemana atau Mau Makan? <br> Gaskeun Aja! 🚀</h1>
+    <p>Transportasi & Food Delivery se-Aceh | Cepat, Aman, Lezat | CS 24 Jam</p>
+</div>
+
+<div class="tab-menu">
+    <button class="tab-btn active" onclick="showTab('transport')">🚗 Transportasi</button>
+    <button class="tab-btn" onclick="showTab('food')">🍔 Food Delivery</button>
+    <button class="tab-btn" onclick="showTab('riwayat')">📜 Riwayat Pesanan</button>
+</div>
+
+<!-- TAB TRANSPORTASI -->
+<div id="transportTab" class="tab-content active-tab">
+    <div class="card-modern" style="max-width: 900px; margin: auto;">
+        <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-taxi"></i> Pesan Kendaraan</h2>
+        <div class="form-group">
+            <label>📍 Lokasi Penjemputan</label>
+            <select id="pickupLocation">
+                <option>Banda Aceh (Pusat Kota)</option>
+                <option>Aceh Besar (Jantho)</option>
+                <option>Sigli (Pidie)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>🏁 Tujuan</label>
+            <input type="text" id="destination" placeholder="Masukkan tujuan" value="Masjid Raya Baiturrahman">
+        </div>
+        <div class="form-group">
+            <label>🛵 Pilih Kendaraan</label>
+            <div class="vehicle-options">
+                <div class="vehicle-card active" data-vehicle="motor" id="motorCard"><i class="fas fa-motorcycle"></i><br><strong>Motor</strong><br>Rp2.500/km</div>
+                <div class="vehicle-card" data-vehicle="mobil" id="mobilCard"><i class="fas fa-car"></i><br><strong>Mobil</strong><br>Rp6.000/km</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>📏 Jarak (km)</label>
+            <input type="number" id="distance" value="5" step="0.5">
+        </div>
+        <div class="form-group">
+            <label>👨‍✈️ Pilih Driver (Opsional)</label>
+            <div class="driver-list" id="driverList">
+                <div class="driver-card" data-driver="Ahmad (⭐4.9)"><i class="fas fa-user-circle"></i> Ahmad - ⭐4.9 (Motor)</div>
+                <div class="driver-card" data-driver="Budi (⭐4.8)"><i class="fas fa-user-circle"></i> Budi - ⭐4.8 (Mobil)</div>
+                <div class="driver-card" data-driver="Cut Putri (⭐5.0)"><i class="fas fa-user-circle"></i> Cut Putri - ⭐5.0 (Motor)</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>💳 Metode Pembayaran</label>
+            <div class="payment-options">
+                <div class="payment-card active" data-payment="Tunai">💵 Tunai</div>
+                <div class="payment-card" data-payment="QRIS">📱 QRIS</div>
+                <div class="payment-card" data-payment="Transfer Bank">🏦 Transfer Bank</div>
+            </div>
+        </div>
+        <div class="estimasi" id="estimasiHarga">💰 Estimasi: Rp0</div>
+        <button class="btn-order" id="orderTransportBtn">✅ Gaskeun Pesanan</button>
+        <div id="statusTransport" class="card-modern" style="margin-top: 1rem; text-align: center; background: rgba(255,255,255,0.7);">✨ Siap pesan transportasi</div>
+    </div>
+</div>
+
+<!-- TAB FOOD DELIVERY -->
+<div id="foodTab" class="tab-content">
+    <div class="card-modern" style="max-width: 1200px; margin: auto;">
+        <h2 style="margin-bottom: 1rem;"><i class="fas fa-utensils"></i> Pesan Makanan Aceh</h2>
+        <div class="form-group">
+            <label>📍 Alamat Pengiriman</label>
+            <input type="text" id="foodAddress" placeholder="Masukkan alamat lengkap" value="Banda Aceh, Lampriet">
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+        <div class="cart" id="cart">
+            <h3>🛒 Keranjang Belanja</h3>
+            <div id="cartItems"></div>
+            <div class="total-cart" id="cartTotal">Total: Rp0</div>
+            <button class="btn-order" id="orderFoodBtn" style="margin-top: 1rem;">🍽️ Pesan Makanan Sekarang</button>
+        </div>
+        <div id="statusFood" class="card-modern" style="margin-top: 1rem; text-align: center;"></div>
+    </div>
+</div>
+
+<!-- TAB RIWAYAT -->
+<div id="riwayatTab" class="tab-content">
+    <div class="card-modern" style="max-width: 800px; margin: auto;">
+        <h2><i class="fas fa-history"></i> Riwayat Pemesanan</h2>
+        <div id="riwayatList">Belum ada pesanan</div>
+        <button id="hapusSemuaRiwayatBtn" class="btn-order" style="background: #dc3545; margin-top: 1rem;">🗑️ Hapus Semua Riwayat</button>
+    </div>
+</div>
+
+<!-- MODAL PEMBAYARAN -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <div id="modalBody"></div>
+        <button class="close-modal" onclick="closePaymentModal()">Tutup</button>
+    </div>
+</div>
+
+<!-- CHAT CONTAINER -->
+<div id="chatContainer" class="chat-container">
+    <div class="chat-header" onclick="toggleChat()">
+        <h3><span class="online-status"></span> <i class="fas fa-headset"></i> Customer Service Gaskeun</h3>
+        <button class="close-chat" onclick="event.stopPropagation(); toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message admin">
+            👋 Halo! Selamat datang di Gaskeun!<br>
+            Ada yang bisa kami bantu? Silakan tanyakan kendala atau pesanan Anda.
+            <small>Admin - sekarang</small>
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Tulis pesan..." onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<footer>
+    <p>🚀 Gaskeun - Transportasi & Food Delivery untuk Aceh | Banda Aceh, Aceh Besar, Sigli</p>
+    <p style="margin-top: 0.5rem;">© 2025 Gaskeun | #GaskeunAja | Cepat, Aman, Lezat | CS 24 Jam</p>
+</footer>
+
+<script>
+    // ========== BACKGROUND ANIMATIONS ==========
+    function createParticles() {
+        const container = document.getElementById('particles');
+        if (!container) return;
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = Math.random() * 15 + 8 + 's';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            container.appendChild(particle);
+        }
+    }
+
+    function createMovingCars() {
+        const container = document.getElementById('animatedBg');
+        if (!container) return;
+        const cars = ['🚗', '🚕', '🚙', '🛵', '🚐', '🚘'];
+        for (let i = 0; i < 10; i++) {
+            const car = document.createElement('div');
+            car.className = 'moving-car';
+            car.textContent = cars[Math.floor(Math.random() * cars.length)];
+            car.style.bottom = Math.random() * 100 + '%';
+            car.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            car.style.animationDuration = Math.random() * 15 + 10 + 's';
+            car.style.animationDelay = Math.random() * 8 + 's';
+            container.appendChild(car);
+        }
+    }
+
+    createParticles();
+    createMovingCars();
+
+    // ========== DATA ==========
+    let selectedVehicle = "motor";
+    let selectedDriver = null;
+    let selectedPayment = "Tunai";
+    let selectedBank = null;
+    let cart = [];
+    let riwayat = JSON.parse(localStorage.getItem('gaskeunRiwayat')) || [];
+
+    const pricePerKm = { motor: 2500, mobil: 6000 };
+
+    // Data Bank dengan logo
+    const bankList = [
+        { name: "BSI", logo: "🏦", code: "451", account: "7180012345678", owner: "PT Gaskeun Aceh" },
+        { name: "BCA", logo: "🔵", code: "014", account: "1234567890", owner: "Gaskeun Transport" },
+        { name: "BRI", logo: "🔴", code: "002", account: "0987654321", owner: "Gaskeun Food" },
+        { name: "BNI", logo: "🟠", code: "009", account: "5678123456", owner: "Gaskeun Aceh" },
+        { name: "Mandiri", logo: "🟡", code: "008", account: "4321098765", owner: "PT Gaskeun" },
+        { name: "CIMB Niaga", logo: "🔷", code: "022", account: "9876543210", owner: "Gaskeun Digital" }
+    ];
+
+    const menuMakanan = [
+        { id: 1, name: "Mie Aceh Spesial", price: 25000, emoji: "🍜", resto: "RM Aceh Sedap" },
+        { id: 2, name: "Nasi Gurih + Ayam Tangkap", price: 30000, emoji: "🍛", resto: "Kuliner Banda" },
+        { id: 3, name: "Kuah Beulangong", price: 20000, emoji: "🥘", resto: "Mak Uteh" },
+        { id: 4, name: "Sate Matang", price: 35000, emoji: "🍢", resto: "Sate Asli" },
+        { id: 5, name: "Kopi Aceh + Roti", price: 15000, emoji: "☕", resto: "Kopi Sopi" },
+        { id: 6, name: "Timphan (Kue Khas)", price: 12000, emoji: "🍰", resto: "Rumah Kue Aceh" }
+    ];
+
+    // ========== HELPER FUNCTIONS ==========
+    function showNotification(msg) {
+        const notif = document.createElement('div');
+        notif.className = 'notification';
+        notif.innerHTML = `<i class="fas fa-bell"></i> ${msg}`;
+        document.body.appendChild(notif);
+        setTimeout(() => { if(notif && notif.remove) notif.remove(); }, 3000);
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text);
+        showNotification("Nomor rekening disalin!");
+    }
+
+    function closePaymentModal() {
+        document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    function addToRiwayat(order) {
+        riwayat.unshift(order);
+        if (riwayat.length > 20) riwayat.pop();
+        localStorage.setItem('gaskeunRiwayat', JSON.stringify(riwayat));
+        renderRiwayat();
+    }
+
+    // ========== CHAT FUNCTIONS ==========
+    function toggleChat() {
+        const chat = document.getElementById('chatContainer');
+        chat.classList.toggle('active');
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+        
+        const messagesDiv = document.getElementById('chatMessages');
+        const userMessage = document.createElement('div');
+        userMessage.className = 'message user';
+        userMessage.innerHTML = `${message}<small>Anda - sekarang</small>`;
+        messagesDiv.appendChild(userMessage);
+        
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        
+        // Auto reply dari admin
+        setTimeout(() => {
+            let reply = "";
+            const lowerMsg = message.toLowerCase();
+            if (lowerMsg.includes("harga") || lowerMsg.includes("tarif")) {
+                reply = "Untuk tarif transportasi: Motor Rp2.500/km, Mobil Rp6.000/km. Untuk makanan, harga sesuai menu ya! 😊";
+            } else if (lowerMsg.includes("promo") || lowerMsg.includes("diskon")) {
+                reply = "Halo! Saat ini ada promo GRATIS ONGKIR untuk pemesanan di atas Rp50.000! 🎉";
+            } else if (lowerMsg.includes("qris") || lowerMsg.includes("qr")) {
+                reply = "Pembayaran QRIS bisa melalui BSI, GoPay, OVO, DANA, ShopeePay. Scan QR Code yang muncul saat checkout ya! 📱";
+            } else if (lowerMsg.includes("bank") || lowerMsg.includes("transfer")) {
+                reply = "Kami menerima transfer ke BSI, BCA, BRI, BNI, Mandiri, CIMB Niaga. Detail rekening akan muncul saat checkout! 🏦";
+            } else if (lowerMsg.includes("driver")) {
+                reply = "Driver kami profesional dan sudah terverifikasi. Ada pilihan driver favorit juga lho! 👨‍✈️";
+            } else if (lowerMsg.includes("aceh") || lowerMsg.includes("lokasi")) {
+                reply = "Gaskeun melayani Banda Aceh, Aceh Besar, dan Sigli. Kami terus berkembang ke kota lain! 🗺️";
+            } else {
+                reply = "Terima kasih sudah menghubungi Gaskeun! Tim CS kami akan segera merespon. Apakah ada yang bisa dibantu lagi? 😊";
+            }
+            
+            const adminMessage = document.createElement('div');
+            adminMessage.className = 'message admin';
+            adminMessage.innerHTML = `${reply}<small>Admin - sekarang</small>`;
+            messagesDiv.appendChild(adminMessage);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }, 1000);
+    }
+
+    // ========== MODAL PEMBAYARAN ==========
+    function showPaymentModal(paymentMethod, amount, orderDetail, onSuccess) {
+        const modal = document.getElementById('paymentModal');
+        const modalBody = document.getElementById('modalBody');
+        
+        let content = '';
+        
+        if (paymentMethod === 'QRIS') {
+            content = `
+                <h3><i class="fas fa-qrcode"></i> Scan QRIS - Bank BSI</h3>
+                <p>Total: <strong style="color:#2e7d32; font-size:1.5rem;">Rp${amount.toLocaleString('id-ID')}</strong></p>
+                <div class="qris-code">
+                    <svg width="220" height="220" viewBox="0 0 220 220">
+                        <rect width="220" height="220" fill="white"/>
+                        <!-- Logo BSI di tengah -->
+                        <text x="110" y="115" text-anchor="middle" font-size="14" fill="#2e7d32" font-weight="bold">BSI</text>
+                        <!-- QR Pattern -->
+                        <rect x="15" y="15" width="45" height="45" fill="black"/>
+                        <rect x="20" y="20" width="35" height="35" fill="white"/>
+                        <rect x="160" y="15" width="45" height="45" fill="black"/>
+                        <rect x="165" y="20" width="35" height="35" fill="white"/>
+                        <rect x="15" y="160" width="45" height="45" fill="black"/>
+                        <rect x="20" y="165" width="35" height="35" fill="white"/>
+                        ${Array(7).fill().map((_,i) => Array(7).fill().map((_,j) => (i+j)%2===0 || i===j || i+j===6 ? `<rect x="${35+i*22}" y="${35+j*22}" width="18" height="18" fill="black"/>` : '').join('')).join('')}
+                        <rect x="95" y="95" width="30" height="30" fill="#2e7d32"/>
+                        <text x="110" y="115" text-anchor="middle" font-size="10" fill="white">BSI</text>
+                    </svg>
+                </div>
+                <div class="bank-info">
+                    <p><strong>🏦 Bank Syariah Indonesia (BSI)</strong></p>
+                    <p>QRIS Merchant: <strong>GASKEUN - PT Gaskeun Aceh</strong></p>
+                    <p>Scan QR Code di atas menggunakan aplikasi mobile banking BSI atau e-wallet</p>
+                </div>
+                <p><strong>Cara Bayar QRIS BSI:</strong></p>
+                <ol style="text-align: left; margin: 1rem;">
+                    <li>Buka aplikasi <strong>BSI Mobile</strong> atau e-wallet (GoPay, OVO, DANA, ShopeePay)</li>
+                    <li>Pilih menu <strong>Scan QRIS</strong></li>
+                    <li>Arahkan kamera ke kode QR di atas</li>
+                    <li>Konfirmasi pembayaran Rp${amount.toLocaleString('id-ID')}</li>
+                    <li>Masukkan PIN/verifikasi sidik jari</li>
+                    <li>Pembayaran selesai!</li>
+                </ol>
+                <button class="copy-btn" onclick="simulatePaymentSuccess('QRIS BSI', ${amount}, \`${orderDetail}\`)">✅ Saya Sudah Bayar</button>
+            `;
+        } 
+        else if (paymentMethod === 'Transfer Bank') {
+            // Tampilkan pilihan bank
+            content = `
+                <h3><i class="fas fa-university"></i> Transfer Bank</h3>
+                <p>Total: <strong style="color:#2e7d32; font-size:1.5rem;">Rp${amount.toLocaleString('id-ID')}</strong></p>
+                <div class="bank-list" id="bankListModal">
+                    ${bankList.map(bank => `
+                        <div class="bank-card" data-bank="${bank.name}" data-account="${bank.account}" data-owner="${bank.owner}" data-code="${bank.code}">
+                            <div class="bank-logo">${bank.logo}</div>
+                            <strong>${bank.name}</strong>
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="bankDetail" style="margin-top: 1rem;"></div>
+            `;
+            
+            modalBody.innerHTML = content;
+            modal.style.display = 'flex';
+            
+            // Tambahkan event listener untuk pilihan bank
+            setTimeout(() => {
+                document.querySelectorAll('.bank-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        document.querySelectorAll('.bank-card').forEach(c => c.classList.remove('active'));
+                        this.classList.add('active');
+                        const bankName = this.dataset.bank;
+                        const account = this.dataset.account;
+                        const owner = this.dataset.owner;
+                        const bank = bankList.find(b => b.name === bankName);
+                        
+                        document.getElementById('bankDetail').innerHTML = `
+                            <div class="bank-info">
+                                <p><strong>🏦 Bank ${bankName}</strong></p>
+                                <p>Nomor Rekening: <strong>${account}</strong></p>
+                                <p>Atas Nama: <strong>${owner}</strong></p>
+                                <p>Kode Bank: <strong>${bank.code}</strong></p>
+                                <button class="copy-btn" onclick="copyToClipboard('${account}')">📋 Salin No. Rekening</button>
+                                <button class="copy-btn" onclick="simulatePaymentSuccess('Bank ${bankName}', ${amount}, \`${orderDetail}\`)">✅ Saya Sudah Transfer</button>
+                            </div>
+                        `;
+                    });
+                });
+            }, 50);
+            return;
+        }
+        else {
+            content = `
+                <h3><i class="fas fa-money-bill-wave"></i> Pembayaran Tunai</h3>
+                <p>Total: <strong style="color:#2e7d32; font-size:1.5rem;">Rp${amount.toLocaleString('id-ID')}</strong></p>
+                <div class="bank-info">
+                    <p><strong>Cara Bayar Tunai:</strong></p>
+                    <p>✅ Bayar langsung kepada driver/saat makanan tiba</p>
+                    <p>✅ Pastikan membawa uang pas</p>
+                    <p>✅ Driver/kurir akan memberikan struk pembayaran</p>
+                </div>
+                <button class="copy-btn" onclick="simulatePaymentSuccess('Tunai', ${amount}, \`${orderDetail}\`)">✅ Lanjutkan Pesanan</button>
+            `;
+        }
+        
+        if (paymentMethod !== 'Transfer Bank') {
+            modalBody.innerHTML = content;
+            modal.style.display = 'flex';
+        }
+        
+        window.pendingPaymentSuccess = () => {
+            closePaymentModal();
+            if (onSuccess) onSuccess();
+        };
+    }
+
+    window.simulatePaymentSuccess = function(method, amount, orderDetail) {
+        closePaymentModal();
+        showNotification(`✅ Pembayaran ${method} berhasil! Rp${amount.toLocaleString('id-ID')} telah dibayar.`);
+        if (window.pendingPaymentSuccess) {
+            window.pendingPaymentSuccess();
+        }
+    };
+
+    // ========== RIWAYAT FUNCTIONS ==========
+    function hapusSemuaRiwayat() {
+        if (confirm("⚠️ Yakin ingin menghapus SEMUA riwayat pesanan?")) {
+            riwayat = [];
+            localStorage.setItem('gaskeunRiwayat', JSON.stringify(riwayat));
+            renderRiwayat();
+            showNotification("🗑️ Semua riwayat berhasil dihapus!");
+        }
+    }
+
+    function hapusSatuRiwayat(index) {
+        if (confirm("Hapus pesanan ini?")) {
+            riwayat.splice(index, 1);
+            localStorage.setItem('gaskeunRiwayat', JSON.stringify(riwayat));
+            renderRiwayat();
+            showNotification("✅ Satu riwayat dihapus");
+        }
+    }
+
+    function renderRiwayat() {
+        const container = document.getElementById('riwayatList');
+        if (!container) return;
+        if (!riwayat.length) { 
+            container.innerHTML = '<div style="text-align:center; padding:2rem;">📭 Belum ada pesanan</div>'; 
+            return;
+        }
+        container.innerHTML = riwayat.map((r, idx) => `
+            <div class="riwayat-item">
+                <div class="riwayat-info">
+                    <strong>${r.type === 'transport' ? '🚗 Transportasi' : '🍔 Food Delivery'}</strong><br>
+                    ${r.detail}<br>
+                    <small>${r.date} | Total: Rp${r.total.toLocaleString('id-ID')} | Bayar: ${r.payment}</small>
+                </div>
+                <button class="btn-hapus-item" onclick="hapusSatuRiwayat(${idx})">❌ Hapus</button>
+            </div>
+        `).join('');
+    }
+
+    // ========== TRANSPORTASI ==========
+    function updateEstimasi() {
+        let jarak = parseFloat(document.getElementById('distance').value) || 0;
+        let harga = pricePerKm[selectedVehicle] * jarak;
+        document.getElementById('estimasiHarga').innerHTML = `💰 Estimasi: Rp${harga.toLocaleString('id-ID')}`;
+        return harga;
+    }
+
+    // Vehicle selection
+    document.querySelectorAll('[data-vehicle]').forEach(el => {
+        el.addEventListener('click', function() {
+            selectedVehicle = this.dataset.vehicle;
+            document.querySelectorAll('[data-vehicle]').forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+            updateEstimasi();
+        });
+    });
+
+    // Payment selection
+    document.querySelectorAll('[data-payment]').forEach(el => {
+        el.addEventListener('click', function() {
+            selectedPayment = this.dataset.payment;
+            document.querySelectorAll('[data-payment]').forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Driver selection
+    document.querySelectorAll('.driver-card').forEach(el => {
+        el.addEventListener('click', function() {
+            selectedDriver = this.dataset.driver;
+            document.querySelectorAll('.driver-card').forEach(d => d.classList.remove('selected'));
+            this.classList.add('selected');
+        });
+    });
+
+    document.getElementById('orderTransportBtn').addEventListener('click', () => {
+        let pickup = document.getElementById('pickupLocation').value;
+        let dest = document.getElementById('destination').value;
+        let jarak = parseFloat(document.getElementById('distance').value);
+        let harga = pricePerKm[selectedVehicle] * jarak;
+        let driver = selectedDriver || "Driver Otomatis";
+        let statusDiv = document.getElementById('statusTransport');
+        
+        if (!dest) { showNotification("Tujuan tidak boleh kosong"); return; }
+        if (isNaN(jarak) || jarak <= 0) { showNotification("Jarak tidak valid"); return; }
+        
+        let orderDetail = `${selectedVehicle === 'motor' ? '🛵 Motor' : '🚗 Mobil'} dari ${pickup} ke ${dest} | Driver: ${driver}`;
+        
+        showPaymentModal(selectedPayment, harga, orderDetail, () => {
+            statusDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Mencari driver di ${pickup}...`;
+            setTimeout(() => {
+                statusDiv.innerHTML = `<i class="fas fa-check-circle"></i> Driver ${driver} ditemukan! Menuju lokasi Anda.`;
+                setTimeout(() => {
+                    addToRiwayat({
+                        type: 'transport',
+                        detail: orderDetail,
+                        total: harga,
+                        payment: selectedPayment,
+                        date: new Date().toLocaleString('id-ID')
+                    });
+                    showNotification(`✅ Pesanan transportasi berhasil! Estimasi tiba 10 menit. Tarif Rp${harga.toLocaleString('id-ID')}`);
+                    statusDiv.innerHTML = `✅ Pesanan sukses! Driver akan menjemput di ${pickup}. Terima kasih Gaskeun!`;
+                }, 1500);
+            }, 2000);
+        });
+    });
+
+    // ========== FOOD DELIVERY ==========
+    function renderMenu() {
+        const container = document.getElementById('menuGrid');
+        if (!container) return;
+        container.innerHTML = menuMakanan.map(item => `
+            <div class="menu-item">
+                <div class="menu-emoji">${item.emoji}</div>
+                <h4>${item.name}</h4>
+                <p style="color: gray; font-size: 0.8rem;">${item.resto}</p>
+                <div class="menu-price">Rp${item.price.toLocaleString('id-ID')}</div>
+                <button class="btn-add" onclick="addToCart(${item.id})">+ Tambah ke Keranjang</button>
+            </div>
+        `).join('');
+    }
+
+    window.addToCart = (id) => {
+        const item = menuMakanan.find(m => m.id === id);
+        const existing = cart.find(c => c.id === id);
+        if (existing) existing.qty++;
+        else cart.push({ ...item, qty: 1 });
+        renderCart();
+        showNotification(`${item.name} ditambahkan ke keranjang`);
+    };
+
+    function renderCart() {
+        const cartDiv = document.getElementById('cartItems');
+        if (!cartDiv) return;
+        if (cart.length === 0) {
+            cartDiv.innerHTML = '<p>Keranjang kosong</p>';
+            document.getElementById('cartTotal').innerHTML = 'Total: Rp0';
+            return;
+        }
+        cartDiv.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <span>${item.name} x${item.qty}</span>
+                <span>Rp${(item.price * item.qty).toLocaleString('id-ID')}</span>
+                <button onclick="removeFromCart(${item.id})" style="background:#dc3545; color:white; border:none; border-radius:20px; padding:5px 12px; cursor:pointer;">Hapus</button>
+            </div>
+        `).join('');
+        const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        document.getElementById('cartTotal').innerHTML = `Total: Rp${total.toLocaleString('id-ID')}`;
+    }
+
+    window.removeFromCart = (id) => {
+        cart = cart.filter(c => c.id !== id);
+        renderCart();
+    };
+
+    document.getElementById('orderFoodBtn').addEventListener('click', () => {
+        let address = document.getElementById('foodAddress').value;
+        if (cart.length === 0) { showNotification("Keranjang masih kosong!"); return; }
+        if (!address) { showNotification("Masukkan alamat pengiriman"); return; }
+        let total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+        let detailMakanan = cart.map(i => `${i.name} x${i.qty}`).join(', ');
+        let orderDetail = `Pesanan: ${detailMakanan} | Alamat: ${address}`;
+        
+        let statusDiv = document.getElementById('statusFood');
+        
+        showPaymentModal(selectedPayment, total, orderDetail, () => {
+            statusDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Mencari mitra kurir di ${address}...`;
+            setTimeout(() => {
+                statusDiv.innerHTML = `<i class="fas fa-check-circle"></i> Kurir ditugaskan! Pesanan sedang dimasak.`;
+                setTimeout(() => {
+                    addToRiwayat({
+                        type: 'food',
+                        detail: orderDetail,
+                        total: total,
+                        payment: selectedPayment,
+                        date: new Date().toLocaleString('id-ID')
+                    });
+                    showNotification(`🍽️ Pesanan makanan berhasil! Total Rp${total.toLocaleString('id-ID')}. Akan diantar ke ${address}`);
+                    cart = [];
+                    renderCart();
+                    statusDiv.innerHTML = `✅ Pesanan makanan siap! Kurir akan mengantar ke ${address}. Terima kasih Gaskeun!`;
+                }, 2000);
+            }, 2000);
+        });
+    });
+
+    // ========== TAB SYSTEM ==========
+    window.showTab = function(tab) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-tab'));
+        document.getElementById(`${tab}Tab`).classList.add('active-tab');
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        if (tab === 'transport') document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        else if (tab === 'food') document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        else if (tab === 'riwayat') {
+            document.querySelectorAll('.tab-btn')[2].classList.add('active');
+            renderRiwayat();
+        }
+    };
+
+    window.hapusSatuRiwayat = hapusSatuRiwayat;
+    window.closePaymentModal = closePaymentModal;
+    window.copyToClipboard = copyToClipboard;
+    window.toggleChat = toggleChat;
+    window.sendMessage = sendMessage;
+
+    // Event listener untuk tombol hapus semua
+    const hapusBtn = document.getElementById('hapusSemuaRiwayatBtn');
+    if (hapusBtn) {
+        hapusBtn.addEventListener('click', hapusSemuaRiwayat);
+    }
+
+    // ========== INIT ==========
+    document.getElementById('distance').addEventListener('input', updateEstimasi);
+    updateEstimasi();
+    renderMenu();
+    renderCart();
+    renderRiwayat();
+</script>
+</body>
+</html>
